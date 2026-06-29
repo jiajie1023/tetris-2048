@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Tetris Battle Merge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">Tetris Battle Merge</h1>
+      <div class="header-actions">
+        <button id="btn-start" class="btn btn-primary">開始</button>
+        <button id="btn-pause" class="btn" disabled>暫停</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar sidebar-left">
+        <div class="panel">
+          <h2 class="panel-title">分數</h2>
+          <p id="score" class="stat-value">0</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">等級</h2>
+          <p id="level" class="stat-value">1</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">連鎖</h2>
+          <p id="combo" class="stat-value">0</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">最高紀錄</h2>
+          <p id="best-score" class="stat-value">0</p>
+        </div>
+      </aside>
+
+      <section class="game-area">
+        <div class="board-wrapper">
+          <canvas id="game-canvas" aria-label="遊戲棋盤"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-content">
+              <h2 id="overlay-title">Tetris Battle Merge</h2>
+              <p id="overlay-message">合併相同數字，挑戰高分！</p>
+              <button id="overlay-btn" class="btn btn-primary btn-large">開始遊戲</button>
+            </div>
+          </div>
+        </div>
+        <div class="next-preview">
+          <h2 class="panel-title">下一個</h2>
+          <canvas id="next-canvas" width="112" height="112" aria-label="下一個方塊預覽"></canvas>
+          <ul class="shape-legend">
+            <li><span class="dot" style="background:#f0f000"></span>2 正方形 O</li>
+            <li><span class="dot" style="background:#00f0f0"></span>4 長條 I</li>
+            <li><span class="dot" style="background:#a000f0"></span>8 T 型</li>
+            <li><span class="dot" style="background:#f0a000"></span>16 L 型</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="sidebar sidebar-right">
+        <div class="panel controls-help">
+          <h2 class="panel-title">操作</h2>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> 左右移動</li>
+            <li><kbd>↓</kbd> 加速下落</li>
+            <li><kbd>↑</kbd> 旋轉方塊</li>
+            <li><kbd>Space</kbd> 瞬間落地</li>
+            <li>滑動螢幕對應方向</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>俄羅斯方塊節奏 × 2048 數字合併 — 單人模式</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
